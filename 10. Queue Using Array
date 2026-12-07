@@ -1,0 +1,62 @@
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    int q[100],front=-1,rear=-1,n,choice,value;
+
+    cout<<"Enter size of queue: ";
+    cin>>n;
+
+    do
+    {
+        cout<<"\n1. Insert";
+        cout<<"\n2. Delete";
+        cout<<"\n3. Display";
+        cout<<"\n4. Exit";
+        cout<<"\nEnter choice: ";
+        cin>>choice;
+
+        switch(choice)
+        {
+            case 1:
+                if(rear==n-1)
+                    cout<<"Queue Overflow";
+                else
+                {
+                    cout<<"Enter value: ";
+                    cin>>value;
+
+                    if(front==-1)
+                        front=0;
+
+                    rear++;
+                    q[rear]=value;
+                }
+                break;
+
+            case 2:
+                if(front==-1 || front>rear)
+                    cout<<"Queue Underflow";
+                else
+                {
+                    cout<<"Deleted element: "<<q[front];
+                    front++;
+                }
+                break;
+
+            case 3:
+                if(front==-1 || front>rear)
+                    cout<<"Queue is empty";
+                else
+                {
+                    for(int i=front;i<=rear;i++)
+                        cout<<q[i]<<" ";
+                }
+                break;
+        }
+    }while(choice!=4);
+
+    return 0;
+}
